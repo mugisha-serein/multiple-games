@@ -1,0 +1,13 @@
+{
+  "name": "tic-tac-toe-multiplayer",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Real-time 2-player Tic-Tac-Toe with server-authoritative state",
+  "scripts": {
+    "start": "node server/index.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tic-Tac-Toe</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div id="conn-banner" class="conn-banner" role="alert" hidden>
+    Connection lost. Reconnecting&hellip;
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <main class="app">
+    <section id="lobby" class="panel lobby" aria-label="Lobby">
+      <h1 class="title">Tic-Tac-Toe</h1>
+      <p class="subtitle">Play online with a friend in real time.</p>
+      <div class="lobby-actions">
+        <button id="btn-create" class="btn btn-primary" type="button">Create Room</button>
+        <form id="join-form" class="join-form" autocomplete="off">
+          <label class="sr-only" for="room-input">Room code</label>
+          <input id="room-input" class="input" name="room" maxlength="4" placeholder="Room code"
+                 autocapitalize="characters" spellcheck="false" inputmode="text">
+          <button class="btn btn-secondary" type="submit">Join</button>
+        </form>
+      </div>
+      <p id="lobby-error" class="form-error" role="alert" hidden></p>
+      <p id="lobby-hint" class="lobby-hint" hidden></p>
+    </section>
+
+    <section id="game" class="panel game" aria-label="Game" hidden>
+      <header class="game-header">
+        <h1 class="title title-sm">Tic-Tac-Toe</h1>
+        <div class="room-bar">
+          <span class="room-label">Room</span>
+          <code id="room-code" class="room-code"></code>
+          <button id="btn-copy" class="btn btn-ghost btn-sm" type="button">Copy Link</button>
+        </div>
+      </header>
+
+      <div class="players">
+        <div class="player" id="player-x">
+          <span class="player-mark mark-x" aria-hidden="true">X</span>
+          <span class="player-meta">
+            <span class="player-name">Serein <span class="you-badge" hidden>You</span></span>
+            <span class="presence">
+              <span class="dot" aria-hidden="true"></span>
+              <span class="presence-text">Online</span>
+            </span>
+          </span>
+        </div>
+        <div class="player" id="player-o">
+          <span class="player-mark mark-o" aria-hidden="true">O</span>
+          <span class="player-meta">
+            <span class="player-name">Pamela <span class="you-badge" hidden>You</span></span>
+            <span class="presence">
+              <span class="dot" aria-hidden="true"></span>
+              <span class="presence-text">Online</span>
+            </span>
+          </span>
+        </div>
+      </div>
+
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+
+      <div id="board" class="board" role="grid" aria-label="Tic-Tac-Toe board">
+        <button class="cell" type="button" role="gridcell" data-cell="0" aria-label="Cell 1, empty"></button>
+        <button class="cell" type="button" role="gridcell" data-cell="1" aria-label="Cell 2, empty"></button>
+        <button class="cell" type="button" role="gridcell" data-cell="2" aria-label="Cell 3, empty"></button>
+        <button class="cell" type="button" role="gridcell" data-cell="3" aria-label="Cell 4, empty"></button>
+        <button class="cell" type="button" role="gridcell" data-cell="4" aria-label="Cell 5, empty"></button>
+        <button class="cell" type="button" role="gridcell" data-cell="5" aria-label="Cell 6, empty"></button>
+        <button class="cell" type="button" role="gridcell" data-cell="6" aria-label="Cell 7, empty"></button>
+        <button class="cell" type="button" role="gridcell" data-cell="7" aria-label="Cell 8, empty"></button>
+        <button class="cell" type="button" role="gridcell" data-cell="8" aria-label="Cell 9, empty"></button>
+      </div>
+
+      <div class="actions">
+        <button id="btn-start" class="btn btn-primary" type="button" hidden>Start Game</button>
+        <button id="btn-rematch" class="btn btn-primary" type="button" hidden>Play Again</button>
+      </div>
+
+      <button id="btn-leave" class="btn btn-ghost leave-btn" type="button">Leave Game</button>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
